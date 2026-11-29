@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>America in Numbers — United States National Statistics</title>
+<meta name="description" content="An original national statistics dashboard for the United States: economy, population, labor, trade and energy, with each figure's year and source.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#/">America <em>in</em> Numbers</a>
+    <span class="tagline">United States national statistics &middot; every figure with its year and source</span>
+  </div>
+</header>
+<nav class="mainnav" aria-label="Sections">
+  <div class="wrap" id="nav">
+    <a href="#/" data-route="">Dashboard</a>
+    <a href="#/economy" data-route="economy">Economy</a>
+    <a href="#/population" data-route="population">Population</a>
+    <a href="#/labor" data-route="labor">Labor &amp; Income</a>
+    <a href="#/trade" data-route="trade">Trade &amp; Energy</a>
+  </div>
+</nav>
+<main><div class="wrap" id="view"></div></main>
+<footer class="site">
+  <div class="wrap">
+    <h3>Sources &amp; method</h3>
+    <p>Figures come from the U.S. Bureau of Economic Analysis (BEA), the U.S. Bureau of Labor Statistics (BLS), the U.S. Census Bureau, the U.S. Department of the Treasury, the Centers for Disease Control and Prevention (CDC) and the U.S. Energy Information Administration (EIA). Each figure on this site names its year and its source; values are rounded for display. This is an original dashboard built for the make.fun national statistics bounty — it is not affiliated with any government agency.</p>
+    <p>America in Numbers &middot; data as published 2024&ndash;2025 &middot; works offline, no tracking, no accounts.</p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

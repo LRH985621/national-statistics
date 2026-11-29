@@ -1,0 +1,125 @@
+/* America in Numbers — a national statistics dashboard for the United States.
+   System fonts only; no network requests. Navy, paper white and a single red accent. */
+:root {
+  --navy: #12263f;
+  --navy-soft: #1d3a5c;
+  --ink: #1a1d21;
+  --muted: #5f6b7a;
+  --paper: #faf8f4;
+  --card: #ffffff;
+  --line: #e2e0d8;
+  --red: #b4232a;
+  --blue: #1d4ed8;
+  --teal: #0f766e;
+  --gold: #b45309;
+  --good: #166534;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+a { color: var(--blue); }
+h1, h2, h3 { color: var(--navy); line-height: 1.25; margin: 0 0 8px; }
+p { margin: 0 0 12px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+header.topbar { background: var(--navy); color: #fff; }
+.topbar .wrap { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 20px; padding-top: 18px; padding-bottom: 14px; }
+.brand { font-family: Georgia, "Times New Roman", serif; font-size: 26px; font-weight: 700; color: #fff; text-decoration: none; letter-spacing: 0.2px; }
+.brand em { font-style: normal; color: #f0b429; }
+.tagline { font-size: 13px; color: #c3d0e0; }
+nav.mainnav { background: var(--navy-soft); }
+nav.mainnav .wrap { display: flex; flex-wrap: wrap; gap: 2px; padding-top: 0; padding-bottom: 0; }
+nav.mainnav a {
+  color: #dbe4ef; text-decoration: none; font-size: 15px; font-weight: 600;
+  padding: 10px 14px; border-bottom: 3px solid transparent;
+}
+nav.mainnav a:hover { color: #fff; background: rgba(255,255,255,0.06); }
+nav.mainnav a.active { color: #fff; border-bottom-color: var(--red); }
+
+main .wrap { padding-top: 26px; padding-bottom: 40px; }
+.lede { font-size: 18px; color: var(--muted); max-width: 720px; }
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); margin: 0 0 6px; }
+
+/* Stat cards */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0 26px; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 16px 18px; box-shadow: 0 1px 2px rgba(18,38,63,0.06);
+}
+.card .label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.card .value { font-family: Georgia, "Times New Roman", serif; font-size: 34px; font-weight: 700; color: var(--navy); margin: 4px 0 2px; }
+.card .note { font-size: 13px; color: var(--muted); }
+.card .src { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+/* Sections and charts */
+section.block { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; margin: 0 0 22px; }
+section.block h2 { font-size: 21px; }
+section.block .sub { font-size: 13px; color: var(--muted); margin: -4px 0 14px; }
+canvas.chart { width: 100%; height: 260px; display: block; }
+canvas.chart.tall { height: 300px; }
+.chart-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+/* Tables */
+table.data { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.data th, table.data td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+table.data th { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); white-space: nowrap; }
+table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.data tbody tr:hover { background: #f3f1ea; }
+table.data th.sortable { cursor: pointer; }
+table.data th.sortable:hover { color: var(--navy); }
+table.data tr.selected td { background: #fdf0f0; font-weight: 600; }
+table.data tr.hidden-row { display: none; }
+.pos { color: var(--good); }
+.neg { color: var(--red); }
+
+/* Controls: year picker, search, toggles */
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 14px; }
+.yearbtn {
+  border: 1px solid var(--line); background: #fff; color: var(--navy);
+  font: inherit; font-size: 14px; font-weight: 600; padding: 7px 13px; border-radius: 999px; cursor: pointer;
+}
+.yearbtn:hover { border-color: var(--navy); }
+.yearbtn.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+input.search {
+  font: inherit; font-size: 15px; padding: 9px 12px; border: 1px solid var(--line);
+  border-radius: 8px; min-width: 240px; background: #fff; color: var(--ink);
+}
+input.search:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+.count-note { font-size: 13px; color: var(--muted); }
+
+/* Two-column layout for detail panels */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; font-size: 15px; padding: 4px 0; border-bottom: 1px dashed var(--line); }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; font-weight: 700; color: var(--navy); text-align: right; font-variant-numeric: tabular-nums; }
+.callout { border-left: 4px solid var(--red); background: #fdf6f5; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 0 0 22px; }
+.callout p { margin: 0; }
+
+/* Footer */
+footer.site { border-top: 1px solid var(--line); background: #f1eee7; }
+footer.site .wrap { padding-top: 22px; padding-bottom: 26px; font-size: 13px; color: var(--muted); }
+footer.site h3 { font-size: 14px; margin-bottom: 6px; }
+footer.site ul { margin: 0 0 10px; padding-left: 18px; }
+
+@media (max-width: 760px) {
+  .cards { grid-template-columns: 1fr 1fr; }
+  .split { grid-template-columns: 1fr; }
+  .brand { font-size: 22px; }
+  .card .value { font-size: 27px; }
+  section.block { padding: 16px; }
+  canvas.chart { height: 230px; }
+  nav.mainnav a { padding: 10px 10px; font-size: 14px; }
+  table.data { font-size: 14px; }
+  input.search { min-width: 0; flex: 1; }
+}
+@media (max-width: 420px) {
+  .cards { grid-template-columns: 1fr; }
+}
